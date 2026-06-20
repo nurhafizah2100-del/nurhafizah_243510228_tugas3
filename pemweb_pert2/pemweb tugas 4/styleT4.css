@@ -1,0 +1,176 @@
+/* --- CSS Variables: TEMA BAKERY --- */
+:root {
+    --bg-cream-cheese: #fffaf0; 
+    --bg-card: #ffffff;
+    --text-chocochip: #3e2723; 
+    --text-muted: #8d6e63;
+    --border-butter: #ffe0b2; 
+    --brand-redvelvet: #b71c1c; 
+    --brand-glow: rgba(183, 28, 28, 0.3);
+}
+
+/* Dark Mode (Oven Mode - Cokelat Panggang) */
+.dark {
+    --bg-cream-cheese: #2e1b15; 
+    --bg-card: #3e2723; 
+    --text-chocochip: #fffaf0; 
+    --text-muted: #d7ccc8; 
+    --border-butter: #5d4037; 
+    --brand-redvelvet: #e57373; 
+    --brand-glow: rgba(229, 115, 115, 0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-chocochip);
+    background-color: var(--bg-cream-cheese);
+    background-image: radial-gradient(var(--border-butter) 2.5px, transparent 2.5px);
+    background-size: 35px 35px;
+    transition: all 0.4s ease;
+    overflow-x: hidden;
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    background-color: var(--bg-card); 
+    padding: 1rem 10%;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 15px var(--brand-glow);
+    border-bottom: 4px dashed var(--border-butter);
+}
+
+.nav-logo { font-size: 1.5rem; font-weight: 800; color: var(--brand-redvelvet); }
+.nav-links { display: flex; list-style: none; gap: 1.5rem; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: var(--brand-redvelvet); transform: translateY(-3px) scale(1.1); }
+
+.btn-theme {
+    background-color: var(--brand-redvelvet); color: white; border: none;
+    padding: 0.6rem 1.2rem; border-radius: 20px; cursor: pointer; font-weight: 700;
+    box-shadow: 0 4px 0 #7f0000; transition: 0.1s;
+}
+.btn-theme:active { transform: translateY(4px); box-shadow: 0 0 0 #7f0000; }
+
+/* --- Container & Layout --- */
+.container { max-width: 56rem; margin: 0 auto; padding: 3rem 1rem; }
+section, article { margin-bottom: 4rem; }
+
+/* --- Hero Section & Dekorasi --- */
+.hero-section {
+    display: flex; flex-direction: column; align-items: center; gap: 2rem;
+    padding: 3rem 2rem; background-color: var(--bg-card);
+    border-radius: 2rem; border: 3px solid var(--border-butter);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; position: relative; 
+}
+
+.hero-section::before {
+    content: "🍰"; font-size: 3.5rem; position: absolute; top: -20px; right: -10px;
+    animation: float 3s ease-in-out infinite; z-index: 10;
+}
+.hero-section::after {
+    content: "🍫"; font-size: 2.5rem; position: absolute; bottom: -15px; left: -10px;
+    animation: float 4s ease-in-out infinite reverse;
+}
+
+@media (min-width: 768px) { .hero-section { flex-direction: row; text-align: left; } }
+
+.profile-img {
+    width: 14rem; height: 14rem; object-fit: cover;
+    border: 6px solid var(--bg-cream-cheese); 
+    outline: 4px dashed var(--brand-redvelvet);
+    border-radius: 50%; animation: float 5s infinite;
+    box-shadow: 0 15px 25px var(--brand-glow);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(5deg); }
+    50% { transform: translateY(-15px) rotate(-5deg); }
+    100% { transform: translateY(0px) rotate(5deg); }
+}
+
+.hero-text h2 { font-size: 2.2rem; font-weight: 800; color: var(--brand-redvelvet); }
+.cursor { color: var(--brand-redvelvet); animation: blink 1s infinite; font-weight: bold; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.gradient-text {
+    background: linear-gradient(45deg, var(--brand-redvelvet), #ff8a65);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    border-bottom: 3px dashed var(--brand-redvelvet); margin-bottom: 1.5rem; padding-bottom: 0.5rem;
+}
+
+/* --- Table & Forms --- */
+.edu-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    background-color: var(--bg-card); border-radius: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04); border: 2px solid var(--border-butter);
+}
+.edu-table th, .edu-table td { padding: 1.2rem; text-align: left; border-bottom: 1px solid var(--border-butter); }
+.edu-table th { background-color: var(--brand-redvelvet); color: white; }
+
+.contact-form, .crud-form {
+    background-color: var(--bg-card); padding: 2rem; border-radius: 2rem;
+    border: 2px solid var(--border-butter); display: flex; flex-direction: column; gap: 1.2rem;
+}
+.form-group label { font-weight: 700; }
+.contact-form input, .contact-form textarea, .crud-form input {
+    width: 100%; padding: 1rem; border: 2px solid var(--border-butter);
+    background-color: var(--bg-cream-cheese); color: var(--text-chocochip);
+    border-radius: 1rem; outline: none; transition: 0.3s;
+}
+.contact-form input:focus, .crud-form input:focus { border-color: var(--brand-redvelvet); transform: scale(1.02); }
+
+.btn-submit {
+    background-color: var(--brand-redvelvet); color: white; padding: 1rem; border: none;
+    border-radius: 2rem; font-weight: bold; font-size: 1.1rem; cursor: pointer;
+    box-shadow: 0 5px 0 #7f0000; transition: 0.1s; margin-top: 1rem;
+}
+.btn-submit:active { transform: translateY(5px); box-shadow: 0 0 0 #7f0000; }
+
+/* --- CRUD PORTFOLIO GRID (Efek Adonan Mengembang) --- */
+.crud-wrapper {
+    background-color: var(--bg-card); padding: 2rem;
+    border: 3px dashed var(--brand-redvelvet); border-radius: 2rem;
+}
+#project-list {
+    list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem;
+}
+
+.project-card {
+    background-color: var(--bg-cream-cheese); border: 2px solid var(--border-butter);
+    border-radius: 1.5rem; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+}
+.project-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 15px 25px var(--brand-glow);
+    border-color: var(--brand-redvelvet);
+}
+
+.project-title { font-size: 1.25rem; font-weight: 800; color: var(--text-chocochip); margin-bottom: 0.5rem; }
+.project-category {
+    font-size: 0.85rem; font-weight: 600; color: white;
+    background-color: var(--text-muted); padding: 0.4rem 0.8rem;
+    border-radius: 1rem; display: inline-block; margin-bottom: 1.5rem;
+}
+
+.project-actions { display: flex; gap: 0.8rem; }
+.btn-delete, .btn-edit {
+    padding: 0.6rem 1rem; border: none; border-radius: 1rem; font-weight: 700; cursor: pointer; flex: 1; transition: 0.2s;
+}
+.btn-edit { background-color: var(--border-butter); color: var(--text-chocochip); }
+.btn-delete { background-color: var(--brand-redvelvet); color: white; }
+.btn-delete:hover, .btn-edit:hover { transform: scale(1.1); }
+
+/* --- Footer & Sparkles --- */
+.main-footer { text-align: center; padding: 2rem; border-top: 3px dashed var(--border-butter); margin-top: 3rem; font-weight: 600; }
+
+.sparkle { position: absolute; pointer-events: none; animation: pop 0.8s forwards; font-size: 1.5rem; z-index: 9999; }
+@keyframes pop {
+    0% { transform: scale(0) translateY(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.5) translateY(-30px) rotate(20deg); opacity: 1; }
+    100% { transform: scale(1) translateY(-60px) rotate(45deg); opacity: 0; }
+}
